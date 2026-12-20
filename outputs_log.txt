@@ -1,0 +1,29 @@
+=== TASK 2 SPLIT INFO ===
+Train: (1539412, 62) pos rate: 0.15287
+Val:   (329874, 62)  pos rate: 0.15287
+Test:  (329874, 62)  pos rate: 0.15287
+Overlap train-val: 0, train-test: 0, val-test: 0
+Unique hashes: 1539412 / 329874 / 329874
+
+=== TASK 3 BASELINES ===
+LR tuning: C=0.01 -> 0.96254; C=0.1 -> 0.96599; C=1.0 -> 0.96795 (best C=1.0)
+Final LR: train 140.3s, val PR-AUC 0.96827, infer/10k 0.0050s
+HGB tuning: leaves=31 lr=0.1 -> 0.99975; leaves=63 lr=0.1 -> 0.99985; leaves=63 lr=0.05 -> 0.99978 (best 63, 0.1)
+Final HGB: train 65.2s, val PR-AUC 0.99955, infer/10k 0.0882s
+
+=== TASK 4 MLP ===
+MLP 62->128->64->1, params 16385, dropout 0.2, Adam lr=1e-3 wd=1e-4, pos_weight=neg/pos
+Seeds 42/43/44 val PR-AUC: 0.999572 / 0.999552 / 0.999578
+Mean val PR-AUC: 0.99957 +/- 0.00001
+Infer per 10k flows: 0.0124s
+
+=== TASK 5 TEST EVALUATION ===
+Best: HistGradientBoosting PR-AUC 0.99957, F1 0.99651, Prec 0.99728, Rec 0.99576, FPR 0.00049
+Confusion matrix [TN,FP;FN,TP]: 279309 138 / 214 50213
+FPR 0.00049 -> ~490 false alarms per 1M flows/day
+Per-attack recall: Bot 106/196=54%, XSS 88/93=94.6%, BruteForce 222/232=95.7%, SQLi 2/6=33%, Infiltration 4/7=57%
+
+=== TASK 6 LEAKAGE ===
+Naive split exact copies in test: 180854 / 849223 = 21.30%
+Naive HGB: PR-AUC 0.99968, F1 0.99803, Precision 0.99725, Recall 0.99881, FPR 0.00067
+Clean HGB: PR-AUC 0.99957, F1 0.99651, Precision 0.99728, Recall 0.99576, FPR 0.00049
