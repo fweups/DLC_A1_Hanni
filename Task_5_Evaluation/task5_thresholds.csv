@@ -1,0 +1,4 @@
+model,threshold,val_F1
+Logistic Regression,0.79581,0.93069
+HistGradientBoosting,0.49355,0.99647
+MLP (PyTorch),0.7248,0.99286

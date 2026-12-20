@@ -1,0 +1,14 @@
+Attack,Detected,Total,Recall
+DoS Hulk,26022,26083,0.9977
+DDoS,18032,18044,0.9994
+DoS GoldenEye,1574,1574,1.0
+FTP-Patator,854,860,0.993
+DoS slowloris,783,788,0.9937
+DoS Slowhttptest,780,785,0.9936
+SSH-Patator,489,500,0.978
+PortScan,257,259,0.9923
+Web Attack - Brute Force,222,232,0.9569
+Bot,106,196,0.5408
+Web Attack - XSS,88,93,0.9462
+Infiltration,4,7,0.5714
+Web Attack - Sql Injection,2,6,0.3333
