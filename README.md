@@ -24,7 +24,7 @@
 6. Task 6 — Naive leakage experiment (no dedup, fit on all data)
 
 ## Repository structure
-- `report.pdf` — final IEEE report (main body + Appendix A screenshots + Appendix B contribution)
+- `DLC_A1_report.pdf` — final IEEE report (main body + Appendix A screenshots + Appendix B contribution)
 - `DLC_A1_Notebook.ipynb` — executed notebook with all outputs visible
 - `outputs_log.txt` — plain text summary of key numbers
 - `Task_1_Data_Audit/` — audit table CSV + screenshots
