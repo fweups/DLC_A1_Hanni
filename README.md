@@ -1,38 +1,37 @@
-# DLC Assignment 1: Leakage-Free Data Preparation and MLP-Based Intrusion Detection
+# DLC Assignment 1 — Leakage-Free Data Preparation & MLP Intrusion Detection
 
 Yerkenaz Bazarbayeva
 CS-2428
 
 ## Dataset
-- Source: CIC-IDS2017 `MachineLearningCSV.zip` from the official CIC-IDS2017 page
-- Files used: 8 CSV capture files
+- CIC-IDS2017 `MachineLearningCSV.zip` (8 CSV files, 2,830,743 rows, 80 columns)
+- Official source link: https://www.unb.ca/cic/datasets/ids-2017.html
+- Dataset is **not** uploaded to this repository.
 
 ## Hardware
-- Google Colab CPU (no GPU)
-- RAM: ~12 GB
+- Google Colab CPU (no GPU), ~12 GB RAM
 
 ## Seeds
-- NumPy / PyTorch / scikit-learn: `SEED = 42` (MLP seeds tested: 42, 43, 44)
+- Global seed: 42
+- MLP seeds tested: 42, 43, 44
 
 ## Run order
-1. Open notebook in Google Colab
-2. Mount Google Drive
-3. Run Task 1 (Audit) cells
-4. Run Task 2 (Cleaning + splits) cells - verify overlap 0/0/0
-5. Run Task 3 (Logistic Regression + HistGradientBoosting)
-6. Run Task 4 (MLP PyTorch, 3 seeds)
-7. Run Task 5 (Test evaluation + error analysis)
-8. Run Task 6 (Naive leakage experiment)
+1. Task 1 — Data Audit
+2. Task 2 — Cleaning + Leakage-Free Split (verify hash overlap 0/0/0)
+3. Task 3 — Logistic Regression + HistGradientBoosting baselines
+4. Task 4 — PyTorch MLP (3 seeds, early stopping on val PR-AUC)
+5. Task 5 — Test evaluation (threshold from val), confusion matrix, per-attack recall, error analysis
+6. Task 6 — Naive leakage experiment (no dedup, fit on all data)
 
-## Expected run time
-- Full pipeline ~40–60 minutes on Colab CPU
+## Repository structure
+- `DLC_A1_Notebook.ipynb` — executed notebook with all outputs
+- `Task_1_Data_Audit/` — audit table CSV + screenshots
+- `Task_2_Cleaning_Splits/` — split manifest (.csv.gz) + screenshots
+- `Task_3_Baselines/` — LR & HGB tuning tables + screenshots
+- `Task_4_MLP/` — MLP seed results, learning curves + screenshots
+- `Task_5_Evaluation/` — comparison table, per-attack recall, confusion matrix + screenshots
+- `Task_6_Leakage_Experiment/` — naive vs clean comparison + screenshots
+- `outputs_log.txt` — plain text summary of key numbers
 
-## Files
-- `DLC_A1_Notebook.ipynb`
-- `report.pdf`
-- `split_manifest.csv` (in outputs folder)
-- `task1_audit_table.csv`, `task5_comparison_table.csv`, `task6_naive_vs_clean.csv`, plots
-
-## Reproduction notes
-- Random seed fixed to 42; MLP seeds 42, 43, 44.
-- Split manifest saved at `/content/dlc_a1/outputs/split_manifest.csv`.
+## Expected runtime
+Full pipeline ~40–60 min on Colab CPU.
