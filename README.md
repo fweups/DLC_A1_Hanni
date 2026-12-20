@@ -26,7 +26,7 @@ CS-2428
 ## Repository structure
 - `DLC_A1_Notebook.ipynb` — executed notebook with all outputs
 - `Task_1_Data_Audit/` — audit table CSV + screenshots
-- `Task_2_Cleaning_Splits/` — split manifest (.csv.gz) + screenshots
+- `Task_2_Cleaning_Splits/` — split manifest (.7z) + screenshots
 - `Task_3_Baselines/` — LR & HGB tuning tables + screenshots
 - `Task_4_MLP/` — MLP seed results, learning curves + screenshots
 - `Task_5_Evaluation/` — comparison table, per-attack recall, confusion matrix + screenshots
